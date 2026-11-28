@@ -1,0 +1,4 @@
+let title = "回看"
+fn cue(step) { let label = step + title; emit label; if stop then raise Pause }
+repeat 2 { cue("甲"); cue("乙") }
+on Pause { emit "已暂停" }

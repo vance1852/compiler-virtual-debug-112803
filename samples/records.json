@@ -1,0 +1,84 @@
+{
+  "build": [
+    "debug",
+    "compact"
+  ],
+  "actions": [
+    [
+      "ack",
+      "e1",
+      "甲回看",
+      1
+    ],
+    [
+      "ack",
+      "e2",
+      "乙回看",
+      1
+    ],
+    [
+      "ack",
+      "e3",
+      "甲回看",
+      2
+    ]
+  ],
+  "breaks": [
+    {
+      "line": 2,
+      "call": 2,
+      "loop": 2,
+      "at": "pre_emit"
+    },
+    {
+      "line": 2,
+      "call": 1,
+      "loop": 1,
+      "at": "post_emit"
+    }
+  ],
+  "replays": [
+    {
+      "checkpoint": "after-e2",
+      "change": "stop=true",
+      "future_only": true
+    }
+  ],
+  "targets": {
+    "debug": {
+      "inline": false
+    },
+    "compact": {
+      "inline": true,
+      "remove_unused": true
+    }
+  },
+  "environments": [
+    {
+      "event": "e1",
+      "caller": "repeat/1/cue/1",
+      "binding": {
+        "step": "甲"
+      }
+    },
+    {
+      "event": "e3",
+      "caller": "repeat/2/cue/1",
+      "binding": {
+        "step": "甲"
+      }
+    }
+  ],
+  "fork_checks": [
+    {
+      "at": "after-e2",
+      "confirmed": [
+        "e1",
+        "e2"
+      ],
+      "future": [
+        "e3"
+      ]
+    }
+  ]
+}
